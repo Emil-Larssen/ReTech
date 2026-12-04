@@ -1,3 +1,10 @@
 ### 3/12
 Previous workday spent establishing github project struture and identifying initially known tasks.  
-Today's work will consist of analyzing the domain and the existing manual workflow of Retech as well as formally establishing the primary use cases.
+Today's work will consist of analyzing the domain and the existing manual workflow of Retech 
+as well as formally establishing the primary use cases.
+
+### 4/12
+Previous workday established the core business state machine after attempting to establish use cases.  
+It was recognized that the state machine would inform the necessary use cases better and so the priority was switched up.  
+Today the uses cases can be formalized and followed by a use case diagram at which point implementation can begin the
+following workday.

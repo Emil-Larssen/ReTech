@@ -1,50 +1,47 @@
 ### UC-001  
-Administrator can create an employee user
+Administrator can create an employee and assign roles.
 
 ### UC-002
-Employee can create repair case with the state "Registered"
+Any employee can create repair case with the state "Registered"
 
 ### UC-003
-Employee must select or create Customer for a repair case
+Technician can begin inspection
 
 ### UC-004
-Employee can select ReTech as the repair case recipient.
+Technician can complete the inspection
 
 ### UC-005
-Employee can assign employee with technician role to repair case.
-(technician can self assign to repair case)
+Clerk can approve the item for repair
 
 ### UC-006
-Technician can advance the repair case to "Being Inspected"
+Technician can begin repair
 
 ### UC-007
-Technician can advance state from "Being Inspected" to
-"Cannot be repaired"
+Technician can complete repair
 
 ### UC-008
-Technician can advance state from "Being Inspected" to
-"Awaiting Approval"
+Technician can pass testing
 
 ### UC-009
-Clerk can advance state from "Awaiting Approval" to "Queued for repair"
+Clerk can return the item to the customer
 
 ### UC-010
-Technician can advance state from "Queued for repair" to "Awaiting spare parts"
+Clerk can finalize the case
 
 ### UC-011
-Technician can advance state from "Queued for repair" to "Being repaired"
+Clerk can approve item for recycling
 
 ### UC-012
-Technician can advance state from "Awaiting spare parts" to "Being repaired"
+Clerk can set irreparable item to be returned to the customer
 
 ### UC-013
-Technician can advance state from "Being repaired" to "Awaiting testing"
+Clerk can disapprove the item for repair setting the item to be returned to the customer
 
 ### UC-014
-Technician can advance state from "Being repaired" to "Cannot be repaired"
+If the required spare parts are not in stock the item is set to await spare parts.
 
 ### UC-015
-Technician can advance state from "Awaiting testing" to "Awaiting pickup"
+Upon restocking spare parts the repair case will be set to "Queued for repair"
 
 ### UC-016
-Clerk can advance state from "Awaiting pickup" to "Returned to customer"
+Technician can fail testing setting the case back to "Being inspected"
