@@ -8,3 +8,8 @@ Previous workday established the core business state machine after attempting to
 It was recognized that the state machine would inform the necessary use cases better and so the priority was switched up.  
 Today the uses cases can be formalized and followed by a use case diagram at which point implementation can begin the
 following workday.
+
+### 7/12
+Before beginning the implementation an initial ERD will be generated.
+Wireframes will be drawn up at their point of relevance for the use cases
+Keeping the above considerations in mind the work will proceed into actual implementation as of today
