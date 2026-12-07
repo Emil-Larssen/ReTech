@@ -3,7 +3,7 @@
 * Repository established and linked to project.
 * Overall academic requirements added as issues to the project
 
-03.12.26
+03.12.26  
 Resale is left out of the scope as it would operate as an almost separate domain which operates like a sales system.
 By simply having ReTech as its own internal customer on a repair case, the unit is returned to ReTech upon completion
 after which they can create a product entity in their sale system separately from the repair case.
@@ -17,3 +17,8 @@ a hypothetical extensibility that would reuse the item, which at present is not 
 
 
 State machine diagram has been established provisionally including triggers and actors for the core repair flow of the business.
+
+07.12.26  
+Entity relationship diagram established and further explored in conjunction with the domain model.  
+Scope is constrained to manual sparepart entry and restocking. However consuming a spare part for a case automatically decrements the sparepart stock.
+Changes in repaircasesparepart will be recorded as a JSONB field withing the repaircaseevent.
