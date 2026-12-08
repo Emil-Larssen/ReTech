@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: retech-db
+    environment:
+      POSTGRES_DB: retech
+      POSTGRES_USER: retech
+      POSTGRES_PASSWORD: retech
+    ports:
+      - "5432:5432"
+    volumes:
+      - retech-data:/var/lib/postgresql/data
+
+volumes:
+  retech-data:

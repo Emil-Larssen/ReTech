@@ -13,3 +13,7 @@ following workday.
 Before beginning the implementation an initial ERD will be generated.
 Wireframes will be drawn up at their point of relevance for the use cases
 Keeping the above considerations in mind the work will proceed into actual implementation as of today
+
+### 8/12  
+Following the provisional completion of the ERD and package diagram and setting up the spring project,  
+the implementation will now begin from UC-001.

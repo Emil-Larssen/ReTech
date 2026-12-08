@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReTech - Employee Management</title>
+    <link rel="stylesheet" th:href="@{/css/employee-management.css}">
+</head>
+<body>
+
+<header>
+    <div class="brand">ReTech</div>
+    <h1>Employee Management</h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2>Create Employee</h2>
+
+        <form th:action="@{/admin/employees}" method="post"
+              class="employee-form">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <fieldset>
+                <legend>Roles</legend>
+
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="ADMIN">
+                    Administrator
+                </label>
+
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="TECHNICIAN">
+                    Technician
+                </label>
+
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="CLERK">
+                    Clerk
+                </label>
+            </fieldset>
+
+            <button type="submit">Create Employee</button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Employee Overview</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Roles</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="employee : ${employees}">
+                <td th:text="${employee.id}"></td>
+                <td th:text="${employee.username}"></td>
+                <td th:text="${#strings.listJoin(employee.roles, ', ')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+</body>
+</html>
