@@ -17,3 +17,8 @@ Keeping the above considerations in mind the work will proceed into actual imple
 ### 8/12  
 Following the provisional completion of the ERD and package diagram and setting up the spring project,  
 the implementation will now begin from UC-001.
+
+### 10/12
+Work continues on the final touches of UC-001. The sysadmin can at this point log in and view the employees in the  
+employee manager. Today the final implementation of UC-001 will allow the sysadmin to create employees and their logins  
+in the system. Once completed work will proceed with UC-002.
