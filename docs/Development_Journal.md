@@ -22,3 +22,7 @@ State machine diagram has been established provisionally including triggers and 
 Entity relationship diagram established and further explored in conjunction with the domain model.  
 Scope is constrained to manual sparepart entry and restocking. However consuming a spare part for a case automatically decrements the sparepart stock.
 Changes in repaircasesparepart will be recorded as a JSONB field withing the repaircaseevent.
+
+11.12.26
+Provisionally using the aggregate root pattern from DDD for the repaircase and repaircaseevent with repaircase as the root.
+This is sensible due to repaircase events always belonging to a single repaircase and cannot exist independently.

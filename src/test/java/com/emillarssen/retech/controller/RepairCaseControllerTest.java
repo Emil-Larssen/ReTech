@@ -3,6 +3,11 @@ package com.emillarssen.retech.controller;
 
 import com.emillarssen.retech.TestcontainersConfiguration;
 import com.emillarssen.retech.model.Employee;
+import com.emillarssen.retech.model.RepairCase;
+import com.emillarssen.retech.model.RepairCaseEvent;
+import com.emillarssen.retech.model.RepairCaseState;
+import com.emillarssen.retech.repository.EmployeeRepository;
+import com.emillarssen.retech.repository.RepaircaseRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +35,12 @@ public class RepairCaseControllerTest {
     @Autowired
     private EntityManager entityManager;
 
+    @Autowired
+    private RepaircaseRepository repaircaseRepository;
+
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
     // UC-002 integration test
     @Test
     @WithMockUser(username = "testClerk", roles = "CLERK")
@@ -56,7 +67,7 @@ public class RepairCaseControllerTest {
         entityManager.clear();
 
         // Verify newly created repair case is persisted with correct data
-        RepairCase repairCase = repaircaseRepository.findByCaseId(1)
+        RepairCase repairCase = repaircaseRepository.findByCaseId(1L)
                 .orElseThrow();
 
         assertEquals("Samsung", repairCase.getManufacturer());
