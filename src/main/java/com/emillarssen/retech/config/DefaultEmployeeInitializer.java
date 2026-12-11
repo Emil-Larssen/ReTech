@@ -10,13 +10,13 @@ import org.springframework.stereotype.Component;
 import java.util.Set;
 
 @Component
-public class AdminInitializer implements CommandLineRunner {
+public class DefaultEmployeeInitializer implements CommandLineRunner {
 
     private final EmployeeRepository employeeRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AdminInitializer(EmployeeRepository employeeRepository,
-                            PasswordEncoder passwordEncoder) {
+    public DefaultEmployeeInitializer(EmployeeRepository employeeRepository,
+                                      PasswordEncoder passwordEncoder) {
         this.employeeRepository = employeeRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -33,6 +33,28 @@ public class AdminInitializer implements CommandLineRunner {
             );
 
             employeeRepository.save(admin);
+        }
+
+        if (employeeRepository.findByUsername("testClerk").isEmpty()) {
+
+            Employee clerk = new Employee(
+                    "testClerk",
+                    passwordEncoder.encode("testclerkpassword"),
+                    Set.of(Role.CLERK)
+            );
+
+            employeeRepository.save(clerk);
+        }
+
+        if (employeeRepository.findByUsername("testTechnician").isEmpty()) {
+
+            Employee technician = new Employee(
+                    "testTechnician",
+                    passwordEncoder.encode("testtechnicianpassword"),
+                    Set.of(Role.TECHNICIAN)
+            );
+
+            employeeRepository.save(technician);
         }
     }
 }
