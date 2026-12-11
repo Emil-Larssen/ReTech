@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReTech - Repair Cases</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee-management.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/repaircases.css}">
+</head>
+<body>
+
+<header>
+    <div class="brand">ReTech</div>
+
+    <h1>Repair Cases</h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<main>
+
+    <section class="panel repaircase-overview">
+
+        <div class="case-list">
+            <!-- Repair case overview will evolve
+                 with subsequent use cases -->
+        </div>
+
+        <div class="page-actions align-right">
+            <a class="button" th:href="@{/repaircases/new}">
+                New Case
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

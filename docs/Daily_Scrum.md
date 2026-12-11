@@ -22,3 +22,6 @@ the implementation will now begin from UC-001.
 Work continues on the final touches of UC-001. The sysadmin can at this point log in and view the employees in the  
 employee manager. Today the final implementation of UC-001 will allow the sysadmin to create employees and their logins  
 in the system. Once completed work will proceed with UC-002.
+
+### 11/12
+With the initial version of the wireframes for UC-002 the work continues implementing those.

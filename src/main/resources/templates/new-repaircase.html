@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReTech - New Repair Case</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee-management.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/repaircases.css}">
+</head>
+<body>
+
+<header>
+    <div class="brand">ReTech</div>
+
+    <h1>New Case</h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<main>
+
+    <section class="panel">
+
+        <form th:action="@{/repaircases}" method="post">
+
+            <div class="registration-layout">
+
+                <section class="registration-column">
+
+                    <h2>Case Details</h2>
+
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer</label>
+
+                        <input type="text"
+                               id="manufacturer"
+                               name="manufacturer"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model">Model</label>
+
+                        <input type="text"
+                               id="model"
+                               name="model"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serialNumber">Serial Number</label>
+
+                        <input type="text"
+                               id="serialNumber"
+                               name="serialNumber">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faultDescription">
+                            Error Description
+                        </label>
+
+                        <textarea id="faultDescription"
+                                  name="faultDescription"
+                                  rows="8"
+                                  required></textarea>
+                    </div>
+
+                </section>
+
+                <section class="registration-column">
+
+                    <h2>Customer</h2>
+
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+
+                        <input type="text"
+                               id="customerName"
+                               name="customerName">
+                    </div>
+
+                    <label class="role-option">
+                        <input type="checkbox"
+                               name="inhouse"
+                               value="true">
+
+                        In-house repair (ReTech)
+                    </label>
+
+                </section>
+
+            </div>
+
+            <div class="page-actions">
+
+                <a class="button secondary-button"
+                   th:href="@{/repaircases}">
+                    Return
+                </a>
+
+                <button type="submit">
+                    Register Case
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

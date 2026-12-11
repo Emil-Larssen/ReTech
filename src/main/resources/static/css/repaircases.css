@@ -1,0 +1,103 @@
+.repaircase-overview {
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+}
+
+.case-list {
+    flex: 1;
+}
+
+.registration-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.registration-column {
+    border: 1px solid #d5d9de;
+    border-radius: 6px;
+    padding: 24px;
+}
+
+.registration-column h2 {
+    margin-bottom: 24px;
+}
+
+.customer-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #d5d9de;
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9c1ca;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+input[readonly] {
+    background-color: #edf0f4;
+    color: #555;
+}
+
+.page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 16px;
+}
+
+.align-right {
+    justify-content: flex-end;
+}
+
+.button {
+    display: inline-block;
+    background-color: #315d8a;
+    color: white;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #25496d;
+}
+
+.secondary-button {
+    background-color: #687584;
+}
+
+.secondary-button:hover {
+    background-color: #515d69;
+}
+
+@media (max-width: 700px) {
+    .registration-layout {
+        grid-template-columns: 1fr;
+    }
+}
