@@ -58,8 +58,7 @@ public class RepairCaseControllerTest {
                         .param("model", "Galaxy S24")
                         .param("serialNumber", "123456789")
                         .param("faultDescription", "Broken screen")
-                        .param("customerName", "Test Customer")
-                        .param("inhouse", "false"))
+                        .param("customerName", "Test Customer"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/repaircases"));
 
@@ -83,7 +82,7 @@ public class RepairCaseControllerTest {
         RepairCaseEvent event = repairCase.getEvents().getFirst();
 
         Employee employee = employeeRepository
-                .findByUsername("testclerk")
+                .findByUsername("testClerk")
                 .orElseThrow();
 
         assertNotNull(event.getId());

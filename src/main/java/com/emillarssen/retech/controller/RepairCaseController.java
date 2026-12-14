@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.security.Principal;
+
 @Controller
 @RequestMapping("/repaircases")
 public class RepairCaseController {
@@ -30,8 +32,9 @@ public class RepairCaseController {
 
     @PostMapping("/new")
     public String addCase(@RequestParam String manufacturer, @RequestParam String model, @RequestParam String serialNumber,
-                          @RequestParam String faultDescription, @RequestParam String customerName, @RequestParam boolean inhouse){
-        repaircaseService.addCase(manufacturer, model, serialNumber, faultDescription, customerName, inhouse);
+                          @RequestParam String faultDescription, @RequestParam String customerName, 
+                          @RequestParam(defaultValue = "false") boolean inhouse, Principal principal){
+        repaircaseService.addCase(manufacturer, model, serialNumber, faultDescription, customerName, inhouse, principal.getName());
         return "redirect:/repaircases";
     }
 }
