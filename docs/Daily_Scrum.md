@@ -25,3 +25,12 @@ in the system. Once completed work will proceed with UC-002.
 
 ### 11/12
 With the initial version of the wireframes for UC-002 the work continues implementing those.
+
+### 14/12
+Previously the RepairCaseControllerTest class was established including an integration test.  
+Since nothing was implemented yet the test failed to compile. Following that the minimum code for compiling was written,  
+which leads to a range of methods doing nothing. It was also necessary to create the minimum necessary repaircase entity  
+and establish its flyway migration for its table to exist in the database.  
+As for today, following the above the TDD implementation cycle begins on the integration test which represents UC-002.
+Once UC-002 is completed the majority of the architecture of the system will have established, and the pace of use case  
+completion will accelerate.

@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface RepaircaseRepository extends JpaRepository<RepairCase,Long> {
 
-    Optional<RepairCase> findByCaseId(Long id);
+    Optional<RepairCase> findById(Long id);
 }

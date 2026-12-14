@@ -67,7 +67,7 @@ public class RepairCaseControllerTest {
         entityManager.clear();
 
         // Verify newly created repair case is persisted with correct data
-        RepairCase repairCase = repaircaseRepository.findByCaseId(1L)
+        RepairCase repairCase = repaircaseRepository.findById(1L)
                 .orElseThrow();
 
         assertEquals("Samsung", repairCase.getManufacturer());
