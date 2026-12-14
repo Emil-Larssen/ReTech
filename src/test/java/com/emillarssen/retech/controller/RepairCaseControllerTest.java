@@ -83,7 +83,7 @@ public class RepairCaseControllerTest {
         RepairCaseEvent event = repairCase.getEvents().getFirst();
 
         Employee employee = employeeRepository
-                .findByUsername("testclerk")
+                .findByUsername("testClerk")
                 .orElseThrow();
 
         assertNotNull(event.getId());

@@ -2,6 +2,7 @@ package com.emillarssen.retech.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -32,16 +33,22 @@ public class RepairCase {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
+    @OneToMany(mappedBy = "repairCase", cascade = CascadeType.ALL)
+    private List<RepairCaseEvent> events = new ArrayList<>();
+
 
     protected RepairCase() {}
 
-    public RepairCase(Customer customer, String manufacturer, String model, String serialNumber, String faultDescription) {
+    public RepairCase(Customer customer, String manufacturer, String model, String serialNumber, String faultDescription, Employee employee) {
         this.manufacturer = manufacturer;
         this.model = model;
         this.serialNumber = serialNumber;
         this.faultDescription = faultDescription;
         this.status = RepairCaseState.REGISTERED;
         this.customer = customer;
+        RepairCaseEvent repairCaseEvent = new RepairCaseEvent(this, status, employee);
+        this.events.add(repairCaseEvent);
+
     }
 
     public Long getId() {
@@ -49,30 +56,30 @@ public class RepairCase {
     }
 
     public String getManufacturer() {
-        return "";
+        return manufacturer;
     }
 
     public String getModel() {
-        return "";
+        return model;
     }
 
     public String getSerialNumber() {
-        return "";
+        return serialNumber;
     }
 
-    public Class<Object> getCustomer() {
-        return null;
+    public Customer getCustomer() {
+        return customer;
     }
 
     public String getFaultDescription() {
-        return "";
+        return faultDescription;
     }
 
-    public short getState() {
-        return 0;
+    public RepairCaseState getState() {
+        return status;
     }
 
     public List<RepairCaseEvent> getEvents() {
-        return null;
+        return events;
     }
 }
