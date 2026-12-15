@@ -34,3 +34,10 @@ and establish its flyway migration for its table to exist in the database.
 As for today, following the above the TDD implementation cycle begins on the integration test which represents UC-002.
 Once UC-002 is completed the majority of the architecture of the system will have established, and the pace of use case  
 completion will accelerate.
+
+### 15/12
+Following the completion of integrationtest UC-002 the majority of the architecture now exists and the datamodel is 
+largely implemented. Remaining parts of the model is the spareparts which are for now deferred.
+The remaining work now consists of implementing each state transition as per the state machine diagram.  
+From here on the work continues with UC-003 and hopefully all the use cases can be implemented by the end of the week,  
+and round off the first implementation cycle which matches a 2 week sprint.

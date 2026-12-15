@@ -1,103 +1,231 @@
-.repaircase-overview {
-    min-height: 550px;
-    display: flex;
-    flex-direction: column;
+
+.repaircase-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+    gap: 20px;
+    align-items: start;
 }
 
 .case-list {
-    flex: 1;
+    min-height: 65vh;
+    overflow-x: auto;
 }
 
-.registration-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+.case-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.registration-column {
-    border: 1px solid #d5d9de;
-    border-radius: 6px;
-    padding: 24px;
+.case-table th,
+.case-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
 }
 
-.registration-column h2 {
-    margin-bottom: 24px;
+.case-table th {
+    background-color: #f0f2f5;
+    white-space: nowrap;
 }
 
-.customer-section {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid #d5d9de;
+.case-table tbody tr:hover {
+    background-color: #f5f7fa;
 }
 
-.search-row {
+.case-table .button {
+    white-space: nowrap;
+}
+
+.case-sidebar {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.search-row input {
-    flex: 1;
-    min-width: 0;
-}
-
-textarea,
-select {
+.case-sidebar input,
+.case-sidebar select {
+    box-sizing: border-box;
     width: 100%;
     padding: 10px;
-    border: 1px solid #b9c1ca;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 16px;
+    margin-bottom: 12px;
 }
 
-textarea {
-    resize: vertical;
-    min-height: 160px;
+.case-sidebar hr {
+    border: 0;
+    border-top: 1px solid #dddddd;
+    margin: 20px 0;
 }
 
-input[readonly] {
-    background-color: #edf0f4;
-    color: #555;
+.quick-access {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.page-actions {
+.quick-access button {
+    width: 100%;
+    text-align: left;
+}
+
+.case-sidebar button:disabled,
+.case-sidebar input:disabled,
+.case-sidebar select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+a.new-case-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 80px;
+    box-sizing: border-box;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+@media (max-width: 1000px) {
+    .repaircase-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.registration-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     margin-top: 24px;
+}
+
+.registration-actions .secondary-button {
+    background-color: #64748b;
+}
+
+.registration-actions .secondary-button:hover {
+    background-color: #475569;
+}
+
+
+/* Individual repair case details */
+
+.case-details-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.case-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.case-heading h2 {
+    margin: 0;
+}
+
+.case-status {
+    background-color: #e4e9ef;
+    color: #253447;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.case-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 16px;
 }
 
-.align-right {
-    justify-content: flex-end;
+.transition-actions {
+    display: flex;
+    gap: 10px;
 }
 
-.button {
-    display: inline-block;
-    background-color: #315d8a;
-    color: white;
+.transition-actions form {
+    margin: 0;
+}
+
+.transition-actions button {
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+.case-action-bar .secondary-button {
+    background-color: #64748b;
+}
+
+.case-action-bar .secondary-button:hover {
+    background-color: #475569;
+}
+
+/* Case information */
+
+.case-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-field label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.detail-field span {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.fault-description {
+    border-top: 1px solid #dddddd;
+    padding-top: 16px;
+}
+
+.fault-description h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.description-box {
+    background-color: #f0f2f5;
+    padding: 16px;
     border-radius: 4px;
-    padding: 10px 20px;
-    font-size: 14px;
-    text-decoration: none;
-    cursor: pointer;
+    min-height: 60px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.button:hover {
-    background-color: #25496d;
+/* Event history */
+
+.case-history {
+    overflow-x: auto;
 }
 
-.secondary-button {
-    background-color: #687584;
-}
-
-.secondary-button:hover {
-    background-color: #515d69;
+.case-history .case-table {
+    margin-top: 20px;
 }
 
 @media (max-width: 700px) {
-    .registration-layout {
+    .case-information-grid {
         grid-template-columns: 1fr;
+    }
+
+    .case-action-bar {
+        flex-wrap: wrap;
     }
 }

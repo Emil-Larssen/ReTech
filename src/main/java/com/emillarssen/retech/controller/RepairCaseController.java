@@ -1,12 +1,12 @@
 package com.emillarssen.retech.controller;
 
 
+import com.emillarssen.retech.model.RepairCaseState;
 import com.emillarssen.retech.service.RepaircaseService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
 
@@ -21,8 +21,17 @@ public class RepairCaseController {
     }
 
     @GetMapping
-    public String showCases() {
+    public String showCases(Model model) {
+        model.addAttribute("repairCases", repaircaseService.getActiveCases());
         return "repaircases";
+    }
+
+    @GetMapping("/{id}")
+    public String showCase(@PathVariable Long id, Model model, HttpServletRequest request) {
+        model.addAttribute("repairCase", repaircaseService.getCaseById(id));
+        model.addAttribute("isTechnician", request.isUserInRole("TECHNICIAN"));
+        model.addAttribute("isClerk", request.isUserInRole("CLERK"));
+        return "repaircase-details";
     }
 
     @GetMapping("/new")
@@ -36,5 +45,15 @@ public class RepairCaseController {
                           @RequestParam(defaultValue = "false") boolean inhouse, Principal principal){
         repaircaseService.addCase(manufacturer, model, serialNumber, faultDescription, customerName, inhouse, principal.getName());
         return "redirect:/repaircases";
+    }
+
+    @PostMapping("/{id}/transition")
+    public String transitionCase(@PathVariable Long id,
+                                 @RequestParam RepairCaseState newState,
+                                 Principal principal) {
+
+        repaircaseService.transitionCase(id, newState, principal.getName());
+
+        return "redirect:/repaircases/" + id;
     }
 }

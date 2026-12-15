@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ReTech - Repair Case Details</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee-management.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/repaircases.css}">
+</head>
+<body>
+
+<header>
+    <div class="brand">ReTech</div>
+
+    <h1 th:text="'Repair Case #' + ${repairCase.id}">
+        Repair Case
+    </h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<main class="case-details-layout">
+
+    <!-- Case actions -->
+
+    <section class="panel">
+
+        <div class="case-heading">
+
+            <h2 th:text="'Case #' + ${repairCase.id}">
+                Case
+            </h2>
+
+            <span class="case-status"
+                  th:text="${repairCase.state}">
+            </span>
+
+        </div>
+
+        <div class="case-action-bar">
+
+            <a class="button secondary-button"
+               th:href="@{/repaircases}">
+                Return to Active Cases
+            </a>
+
+            <div class="transition-actions">
+
+                <form th:if="${repairCase.state.name() == 'REGISTERED' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="BEING_INSPECTED">
+                        Begin Inspection
+                    </button>
+
+                </form>
+
+                <!-- Additional state transition actions
+                     will be introduced here -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Case details -->
+
+    <section class="panel">
+
+        <h2>Case Details</h2>
+
+        <div class="case-information-grid">
+
+            <div class="detail-field">
+                <label>Manufacturer</label>
+                <span th:text="${repairCase.manufacturer}"></span>
+            </div>
+
+            <div class="detail-field">
+                <label>Model</label>
+                <span th:text="${repairCase.model}"></span>
+            </div>
+
+            <div class="detail-field">
+                <label>Serial Number</label>
+                <span th:text="${repairCase.serialNumber}"></span>
+            </div>
+
+            <div class="detail-field">
+                <label>Customer</label>
+                <span th:text="${repairCase.customer.name}"></span>
+            </div>
+
+        </div>
+
+        <div class="fault-description">
+
+            <h3>Fault Description</h3>
+
+            <div class="description-box"
+                 th:text="${repairCase.faultDescription}">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Event history -->
+
+    <section class="panel case-history">
+
+        <h2>Case History</h2>
+
+        <table class="case-table">
+
+            <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Employee</th>
+                <th>Previous State</th>
+                <th>New State</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="event : ${repairCase.events}">
+
+                <td th:text="${event.timeStamp}"></td>
+
+                <td th:text="${event.employee != null
+                               ? event.employee.username
+                               : 'System'}">
+                </td>
+
+                <td th:text="${event.previousState != null
+                               ? event.previousState
+                               : '—'}">
+                </td>
+
+                <td th:text="${event.newState}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+</body>
+</html>

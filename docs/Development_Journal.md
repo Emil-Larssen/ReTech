@@ -26,3 +26,8 @@ Changes in repaircasesparepart will be recorded as a JSONB field withing the rep
 11.12.26
 Provisionally using the aggregate root pattern from DDD for the repaircase and repaircaseevent with repaircase as the root.
 This is sensible due to repaircase events always belonging to a single repaircase and cannot exist independently.
+
+
+15.12.26  
+After the completion of UC-002 the decision is being made to relax a bit on testing and using smaller domain tests.  
+This decision is made due to the consideration of speed of development and the looming deadline.

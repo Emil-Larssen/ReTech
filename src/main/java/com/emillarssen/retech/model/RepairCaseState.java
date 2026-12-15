@@ -1,5 +1,6 @@
 package com.emillarssen.retech.model;
 
 public enum RepairCaseState {
-    REGISTERED
+    REGISTERED,
+    BEING_INSPECTED
 }

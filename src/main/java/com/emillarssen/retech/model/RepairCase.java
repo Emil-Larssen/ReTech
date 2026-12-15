@@ -34,6 +34,7 @@ public class RepairCase {
     private Customer customer;
 
     @OneToMany(mappedBy = "repairCase", cascade = CascadeType.ALL)
+    @OrderBy("timeStamp ASC, id ASC")
     private List<RepairCaseEvent> events = new ArrayList<>();
 
 
@@ -81,5 +82,21 @@ public class RepairCase {
 
     public List<RepairCaseEvent> getEvents() {
         return events;
+    }
+
+    public void transitionTo(RepairCaseState newState, Employee employee) {
+
+        if (status != RepairCaseState.REGISTERED
+                || newState != RepairCaseState.BEING_INSPECTED) {
+            throw new IllegalStateException("Invalid state transition");
+        }
+
+        if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+            throw new IllegalStateException("Clerk cannot perform this transition");
+        }
+
+        events.add(new RepairCaseEvent(this, status, newState, employee));
+
+        this.status = newState;
     }
 }

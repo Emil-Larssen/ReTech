@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -26,20 +27,77 @@
 
 <main>
 
-    <section class="panel repaircase-overview">
+    <div class="repaircase-layout">
 
-        <div class="case-list">
-            <!-- Repair case overview will evolve
-                 with subsequent use cases -->
-        </div>
+        <section class="panel case-list">
 
-        <div class="page-actions align-right">
-            <a class="button" th:href="@{/repaircases/new}">
-                New Case
-            </a>
-        </div>
+            <h2>Active Cases</h2>
 
-    </section>
+            <table class="case-table">
+                <thead>
+                <tr>
+                    <th>Case No.</th>
+                    <th>Manufacturer</th>
+                    <th>Model</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="repairCase : ${repairCases}">
+                    <td th:text="${repairCase.id}"></td>
+                    <td th:text="${repairCase.manufacturer}"></td>
+                    <td th:text="${repairCase.model}"></td>
+                    <td th:text="${repairCase.state}"></td>
+                    <td>
+                        <a class="button"
+                           th:href="@{/repaircases/{id}(id=${repairCase.id})}">
+                            View Details
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <aside class="case-sidebar">
+
+            <section class="panel">
+
+                <h2>Case Filters</h2>
+
+                <input type="search"
+                       placeholder="Search cases"
+                       disabled>
+
+                <select disabled>
+                    <option>All statuses</option>
+                </select>
+
+                <hr>
+
+                <h2>Quick Access</h2>
+
+                <div class="quick-access">
+                    <button disabled>Spare Parts</button>
+                    <button disabled>Customers</button>
+                    <button disabled>Archived Cases</button>
+                </div>
+
+            </section>
+
+            <div class="page-actions align-right">
+                <a class="button new-case-button"
+                   th:href="@{/repaircases/new}">
+                    + New Case
+                </a>
+            </div>
+
+        </aside>
+
+    </div>
 
 </main>
 
