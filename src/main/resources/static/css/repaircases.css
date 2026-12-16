@@ -1,7 +1,7 @@
 
 .repaircase-layout {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr);
+    grid-template-columns: minmax(900px, 3fr) minmax(240px, 1fr);
     gap: 20px;
     align-items: start;
 }

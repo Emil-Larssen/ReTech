@@ -31,3 +31,6 @@ This is sensible due to repaircase events always belonging to a single repaircas
 15.12.26  
 After the completion of UC-002 the decision is being made to relax a bit on testing and using smaller domain tests.  
 This decision is made due to the consideration of speed of development and the looming deadline.
+
+16.12.26
+Deferring implementation of spare part management entirely for the first sprint.

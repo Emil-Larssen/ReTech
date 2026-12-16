@@ -67,6 +67,137 @@
 
                 </form>
 
+                <form th:if="${repairCase.state.name() == 'BEING_INSPECTED' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="AWAITING_REPAIR_APPROVAL">
+                        Approve Inspection
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'BEING_INSPECTED' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="CANNOT_BE_REPAIRED">
+                        Irreparable
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'AWAITING_REPAIR_APPROVAL' and isClerk}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="QUEUED_FOR_REPAIR">
+                        Quote Approved by Customer
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'QUEUED_FOR_REPAIR' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="BEING_REPAIRED">
+                        Begin Repair
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'BEING_REPAIRED' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="AWAITING_TESTING">
+                        Repair Completed
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'AWAITING_TESTING' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="BEING_INSPECTED">
+                        Testing Unsuccessful
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'AWAITING_TESTING' and isTechnician}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="AWAITING_PICKUP_BY_CUSTOMER">
+                        Testing Approved
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'AWAITING_PICKUP_BY_CUSTOMER' and isClerk}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="RETURNED_TO_CUSTOMER">
+                        Returned to Customer
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'CANNOT_BE_REPAIRED' and isClerk}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="SENT_TO_RECYCLING">
+                        Approve for recycling
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'CANNOT_BE_REPAIRED' and isClerk}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="RETURNED_TO_CUSTOMER">
+                        Returned to Customer
+                    </button>
+
+                </form>
+
+                <form th:if="${repairCase.state.name() == 'AWAITING_REPAIR_APPROVAL' and isClerk}"
+                      th:action="@{/repaircases/{id}/transition(id=${repairCase.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            name="newState"
+                            value="AWAITING_PICKUP_BY_CUSTOMER">
+                        Quote rejected by Customer
+                    </button>
+
+                </form>
                 <!-- Additional state transition actions
                      will be introduced here -->
 

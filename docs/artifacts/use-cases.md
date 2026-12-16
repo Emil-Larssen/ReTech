@@ -26,7 +26,7 @@ Technician can pass testing
 Clerk can return the item to the customer
 
 ### UC-010
-Clerk can finalize the case
+Clerk can finalize the case (redacted, case closes automatically once either returned to customer or sent to recycling)
 
 ### UC-011
 Clerk can approve item for recycling
@@ -38,10 +38,10 @@ Clerk can set irreparable item to be returned to the customer
 Clerk can disapprove the item for repair setting the item to be returned to the customer
 
 ### UC-014
-If the required spare parts are not in stock the item is set to await spare parts.
+If the required spare parts are not in stock the item is set to await spare parts. (redacted, spare parts defered)
 
 ### UC-015
-Upon restocking spare parts the repair case will be set to "Queued for repair"
+Upon restocking spare parts the repair case will be set to "Queued for repair"  (redacted, spare parts defered)
 
 ### UC-016
 Technician can fail testing setting the case back to "Being inspected"

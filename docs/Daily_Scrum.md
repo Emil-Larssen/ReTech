@@ -41,3 +41,11 @@ largely implemented. Remaining parts of the model is the spareparts which are fo
 The remaining work now consists of implementing each state transition as per the state machine diagram.  
 From here on the work continues with UC-003 and hopefully all the use cases can be implemented by the end of the week,  
 and round off the first implementation cycle which matches a 2 week sprint.
+
+### 16/12
+Emphasis for the remainder of the sprint will be establishing the complete chain of the state machine but not necessarily  
+all of the desirable details of it.
+While completion of inspection SHOULD leave it with a note establishing the details of the inspection, that element is deferred  
+in favor of building the state transitions fully.  
+As such, following the implementation of the UC-003 transition the work will rapidly implement the remainder of the transitions.
+

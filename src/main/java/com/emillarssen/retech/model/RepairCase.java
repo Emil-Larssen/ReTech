@@ -86,17 +86,98 @@ public class RepairCase {
 
     public void transitionTo(RepairCaseState newState, Employee employee) {
 
-        if (status != RepairCaseState.REGISTERED
-                || newState != RepairCaseState.BEING_INSPECTED) {
-            throw new IllegalStateException("Invalid state transition");
-        }
-
-        if (!employee.getRoles().contains(Role.TECHNICIAN)) {
-            throw new IllegalStateException("Clerk cannot perform this transition");
-        }
+        validateTransition(newState, employee);
 
         events.add(new RepairCaseEvent(this, status, newState, employee));
 
         this.status = newState;
+    }
+
+    private void validateTransition(RepairCaseState newState, Employee employee) {
+
+        switch (status) {
+
+            case REGISTERED -> {
+                if (newState != RepairCaseState.BEING_INSPECTED) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+                    throw new IllegalStateException("Technician role required");
+                }
+            }
+
+            case BEING_INSPECTED -> {
+                if (newState != RepairCaseState.AWAITING_REPAIR_APPROVAL && newState != RepairCaseState.CANNOT_BE_REPAIRED) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+                    throw new IllegalStateException("Technician role required");
+                }
+            }
+
+            case AWAITING_REPAIR_APPROVAL -> {
+                if (newState != RepairCaseState.QUEUED_FOR_REPAIR && newState != RepairCaseState.AWAITING_PICKUP_BY_CUSTOMER) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.CLERK)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            case QUEUED_FOR_REPAIR -> {
+                if (newState != RepairCaseState.BEING_REPAIRED) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            case BEING_REPAIRED -> {
+                if (newState != RepairCaseState.AWAITING_TESTING) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            case AWAITING_TESTING -> {
+                if (newState != RepairCaseState.AWAITING_PICKUP_BY_CUSTOMER && newState != RepairCaseState.BEING_INSPECTED) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.TECHNICIAN)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            case AWAITING_PICKUP_BY_CUSTOMER -> {
+                if (newState != RepairCaseState.RETURNED_TO_CUSTOMER) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.CLERK)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            case CANNOT_BE_REPAIRED -> {
+                if (newState != RepairCaseState.RETURNED_TO_CUSTOMER && newState != RepairCaseState.SENT_TO_RECYCLING) {
+                    throw new IllegalStateException("Invalid state transition");
+                }
+
+                if (!employee.getRoles().contains(Role.CLERK)) {
+                    throw new IllegalStateException("Clerk role required");
+                }
+            }
+
+            default -> throw new IllegalStateException("Invalid state transition");
+        }
     }
 }
