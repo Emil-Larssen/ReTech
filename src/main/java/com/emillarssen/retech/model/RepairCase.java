@@ -168,7 +168,7 @@ public class RepairCase {
             }
 
             case CANNOT_BE_REPAIRED -> {
-                if (newState != RepairCaseState.RETURNED_TO_CUSTOMER && newState != RepairCaseState.SENT_TO_RECYCLING) {
+                if (newState != RepairCaseState.AWAITING_PICKUP_BY_CUSTOMER && newState != RepairCaseState.SENT_TO_RECYCLING) {
                     throw new IllegalStateException("Invalid state transition");
                 }
 

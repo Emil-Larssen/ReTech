@@ -181,8 +181,8 @@
 
                     <button type="submit"
                             name="newState"
-                            value="RETURNED_TO_CUSTOMER">
-                        Returned to Customer
+                            value="AWAITING_PICKUP_BY_CUSTOMER">
+                        Customer Requests Return
                     </button>
 
                 </form>
@@ -270,7 +270,7 @@
 
             <tr th:each="event : ${repairCase.events}">
 
-                <td th:text="${event.timeStamp}"></td>
+                <td th:text="${event.formattedTimestamp}"></td>
 
                 <td th:text="${event.employee != null
                                ? event.employee.username

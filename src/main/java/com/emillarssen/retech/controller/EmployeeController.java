@@ -1,6 +1,6 @@
 package com.emillarssen.retech.controller;
 
-import com.emillarssen.retech.model.Employee;
+
 import com.emillarssen.retech.model.Role;
 import com.emillarssen.retech.service.EmployeeService;
 import org.springframework.stereotype.Controller;

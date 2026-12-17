@@ -49,3 +49,7 @@ While completion of inspection SHOULD leave it with a note establishing the deta
 in favor of building the state transitions fully.  
 As such, following the implementation of the UC-003 transition the work will rapidly implement the remainder of the transitions.
 
+### 17/12  
+Development soft-frozen from here on out as focus is directed towards documentation and the accompanying report.
+various diagrams will be updated to final version and building of the report skeleton will begin.
+

@@ -6,6 +6,8 @@ import org.hibernate.type.SqlTypes;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,7 +76,9 @@ public class RepairCaseEvent {
         return timestamp;
     }
 
-    public List<SparePartChange> getSparePartChanges() {
-        return List.copyOf(sparePartChanges);
+    public String getFormattedTimestamp() {
+        return DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss")
+                .withZone(ZoneId.of("Europe/Copenhagen"))
+                .format(timestamp);
     }
 }
