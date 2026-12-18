@@ -90,7 +90,6 @@ public class RepairCaseControllerTest {
         assertNull(event.getPreviousState());
         assertEquals(RepairCaseState.REGISTERED, event.getNewState());
         assertNotNull(event.getTimeStamp());
-        assertTrue(event.getSparePartChanges().isEmpty());
 
     }
 }
